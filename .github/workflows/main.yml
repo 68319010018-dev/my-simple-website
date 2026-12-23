@@ -12,7 +12,7 @@ jobs:
       contents: write
       pages: write
       id-token: write
-    step:
+    steps:
       - name: Checkout code
         uses: action/checkout@v4
 
