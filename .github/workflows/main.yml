@@ -1,0 +1,23 @@
+name: Deploy to Github Pages
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-letest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    step:
+      - name: Checkout code
+        uses: action/checkout@v4
+
+      - name: Deploy to Github Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./
